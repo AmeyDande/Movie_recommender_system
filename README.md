@@ -4,13 +4,16 @@ A movie recommender built in two phases: a **traditional content-based model** (
 
 Search for a movie, pick the exact title, and get similar movies ranked by genres, top cast, director and plot text.
 
+**Team:** recommender model, data pipeline and FastAPI backend by [Ameya Dande](https://github.com/AmeyDande). The **Cineverse** website (frontend) was designed and built by **Pavani Sai Pepakayala** using HTML, CSS and JavaScript.
+
 
 <img src="image.png" alt="Movie Recommender app" width="800"> 
 
 
 ## 🌐 Live demo
 
-- **App:** https://movierecommendersystem-n4gcknzbc7zxtfrrzprvyd.streamlit.app/
+- **Cineverse website (frontend by Pavani Sai Pepakayala):** https://merry-choux-da9ba2.netlify.app/
+- **Streamlit app:** https://movierecommendersystem-n4gcknzbc7zxtfrrzprvyd.streamlit.app/
 - **API docs (Swagger UI):** https://movie-recommender-system-qnvy.onrender.com/docs
 
 > The API runs on a free Render tier, so it goes to sleep when idle. The first search after a break can take up to a minute while it wakes up. If the app shows a "waking up" message, wait a few seconds and try again.
@@ -39,7 +42,8 @@ This project is more than one build. It started as a way to learn pandas and bec
 - Search with a dropdown to pick the exact movie (handles titles shared by several movies, like remakes)
 - Shows year, genres, director, rating, vote count and a match score
 - Typo handling: an unknown title returns "did you mean" suggestions from the API
-- REST API (FastAPI) that can be used on its own, plus a Streamlit app on top of it
+- REST API (FastAPI) that can be used on its own
+- Two frontends on the same API: the **Cineverse** website and a Streamlit app
 
 ---
 
@@ -61,10 +65,15 @@ The trained artifacts (movie table + feature matrix) are saved with `joblib`, so
 ## 🏗️ Architecture
 
 ```
-Streamlit app  ──HTTPS──►  FastAPI  ──►  recommender_artifacts.joblib
- (streamlit_app.py)         (app.py)      (movie table + feature matrix)
- Streamlit Community Cloud  Render
+Cineverse website ──┐
+ (Netlify)          │
+                    ├──HTTPS──►  FastAPI  ──►  recommender_artifacts.joblib
+Streamlit app ──────┘            (app.py)      (movie table + feature matrix)
+ (streamlit_app.py)              Render
+ Streamlit Community Cloud
 ```
+
+The Cineverse frontend lives in its own codebase and is not part of this repo.
 
 | Endpoint | Purpose |
 |---|---|
@@ -79,6 +88,8 @@ Interactive API docs are available at `/docs` when the server runs.
 ## 🛠️ Tech stack
 
 Python · pandas · NumPy · scikit-learn · SciPy · joblib · FastAPI · Uvicorn · Pydantic · Streamlit · Requests
+
+Frontend (Cineverse, by Pavani Sai Pepakayala): HTML · CSS · JavaScript, hosted on Netlify
 
 ---
 
@@ -193,6 +204,7 @@ API_URL = "https://movie-recommender-system-qnvy.onrender.com"
 ## 🙏 Credits
 
 - Movie data from [TMDB](https://www.themoviedb.org/) via Kaggle datasets and the TMDB API.
+- **Pavani Sai Pepakayala** designed and built the Cineverse frontend in HTML, CSS and JavaScript.
 - Learned pandas from GitHub projects and YouTube tutorials.
 
 *This product uses the TMDB API but is not endorsed or certified by TMDB.*
