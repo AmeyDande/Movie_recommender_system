@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover movies similar to your favourites with Cineverse.">
+    <meta name="theme-color" content="#070a13">
+    <title>Cineverse | Movie Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#home" aria-label="Cineverse home">
+                <span class="brand-mark">C</span>
+                <span>cine<span class="brand-accent">verse</span></span>
+            </a>
+
+            <div class="nav-group">
+                <p class="nav-label">MENU</p>
+                <a class="side-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+                <a class="side-link" href="#discover"><span class="nav-icon">▣</span>Discover</a>
+                <a class="side-link" href="#recommendations"><span class="nav-icon">▤</span>My movies</a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a class="side-link" href="#about"><span class="nav-icon">ⓘ</span>About</a>
+                <div class="sidebar-note">
+                    <span class="note-icon">✦</span>
+                    <p>Your next favorite is one search away.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="home">
+            <header class="topbar" id="discover">
+                <div class="search-wrapper">
+                    <div class="search-box">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="movieSearch"
+                            placeholder="Search movies..."
+                            autocomplete="off"
+                            aria-label="Search movies"
+                            aria-controls="searchResults"
+                            aria-autocomplete="list">
+                        <button id="clearSearch" class="clear-button" type="button" aria-label="Clear search">×</button>
+                        <button id="searchBtn" class="search-button" type="button">Search</button>
+                    </div>
+                    <div id="searchResults" class="search-results" role="listbox" aria-label="Movie search results" hidden></div>
+                    <p id="searchMessage" class="search-message" aria-live="polite"></p>
+                </div>
+                <button class="profile-chip" id="openLogin" type="button" aria-haspopup="dialog" aria-controls="loginDialog">
+                    <span class="profile-avatar">C</span>
+                    <span><strong>Sign in</strong><small>Your movie space</small></span>
+                </button>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="featured" aria-label="Featured movie">
+                    <img class="featured-backdrop poster-image" data-poster-title="Dune: Part Two" data-poster-year="2024" data-poster-kind="background" alt="" aria-hidden="true">
+                    <div class="featured-shade"></div>
+                    <div class="featured-copy">
+                        <span class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL MOVIE GUIDE</span>
+                        <h1>Stories worth<br>staying in for.</h1>
+                        <p>Find your next favorite. Search a movie you love and discover what to watch next.</p>
+                        <button class="primary-button featured-pick" type="button" data-title="Dune: Part Two" data-year="2024">
+                            <span aria-hidden="true">▶</span> Explore a movie
+                        </button>
+                    </div>
+                    <div class="featured-caption">
+                        <span>FEATURED PICK</span>
+                        <strong>Dune: Part Two <small>2024</small></strong>
+                    </div>
+                </section>
+
+                <section class="selected-section" id="selectedSection" hidden>
+                    <div class="section-title compact-title">
+                        <div>
+                            <span class="eyebrow">YOUR SELECTION</span>
+                            <h2>Ready to explore</h2>
+                        </div>
+                        <button id="changeMovieBtn" class="text-button" type="button">Change movie</button>
+                    </div>
+                    <div class="selected-movie-card">
+                        <div class="selected-poster poster-frame" id="selectedPoster">🎬</div>
+                        <div class="selected-details">
+                            <span class="selected-label">SELECTED MOVIE</span>
+                            <h3 id="selectedTitle">Movie title</h3>
+                            <p id="selectedYear"></p>
+                            <span class="selected-status">✓ Ready for recommendations</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="controls-section" id="controlsSection" hidden>
+                    <div class="controls-content">
+                        <div>
+                            <span class="eyebrow">PERSONALIZED DISCOVERY</span>
+                            <h2>Find similar movies</h2>
+                        </div>
+                        <div class="recommend-controls">
+                            <label for="recommendCount">Show</label>
+                            <select id="recommendCount">
+                                <option value="5" selected>5 movies</option>
+                                <option value="10">10 movies</option>
+                                <option value="15">15 movies</option>
+                                <option value="20">20 movies</option>
+                            </select>
+                            <button id="recommendBtn" class="primary-button" type="button">Find recommendations</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="collection-section">
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">HANDPICKED FOR YOU</span>
+                            <h2>Popular picks</h2>
+                        </div>
+                        <a class="text-button" href="#discover">Search all movies <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="popular-grid">
+                        <button class="movie-tile" type="button" data-title="Interstellar" data-year="2014">
+                            <span class="tile-poster poster-frame"><img class="poster-image" data-poster-title="Interstellar" data-poster-year="2014" alt="Interstellar poster" loading="lazy"></span>
+                            <span class="tile-title">Interstellar</span><span class="tile-year">2014</span>
+                        </button>
+                        <button class="movie-tile" type="button" data-title="The Batman" data-year="2022">
+                            <span class="tile-poster poster-frame"><img class="poster-image" data-poster-title="The Batman" data-poster-year="2022" alt="The Batman poster" loading="lazy"></span>
+                            <span class="tile-title">The Batman</span><span class="tile-year">2022</span>
+                        </button>
+                        <button class="movie-tile" type="button" data-title="Spider-Man: Across the Spider-Verse" data-year="2023">
+                            <span class="tile-poster poster-frame"><img class="poster-image" data-poster-title="Spider-Man: Across the Spider-Verse" data-poster-year="2023" alt="Spider-Man: Across the Spider-Verse poster" loading="lazy"></span>
+                            <span class="tile-title">Across the Spider-Verse</span><span class="tile-year">2023</span>
+                        </button>
+                        <button class="movie-tile" type="button" data-title="Oppenheimer" data-year="2023">
+                            <span class="tile-poster poster-frame"><img class="poster-image" data-poster-title="Oppenheimer" data-poster-year="2023" alt="Oppenheimer poster" loading="lazy"></span>
+                            <span class="tile-title">Oppenheimer</span><span class="tile-year">2023</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="recommendations-section" id="recommendations" hidden>
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">YOUR MOVIE COLLECTION</span>
+                            <h2>Recommended for you</h2>
+                            <p id="recommendationSubtitle">Movies picked just for you.</p>
+                        </div>
+                    </div>
+                    <div id="loadingMessage" class="loading-message" hidden>
+                        <div class="loader"></div>
+                        <p>Finding movies you'll love...</p>
+                    </div>
+                    <div id="movieGrid" class="movie-grid"></div>
+                    <div id="emptyState" class="empty-state" hidden>
+                        <div class="empty-icon">🍿</div>
+                        <h3>No recommendations found</h3>
+                        <p>Try another movie to discover more.</p>
+                    </div>
+                    <p id="errorMessage" class="error-message" role="alert" hidden></p>
+                </section>
+            </div>
+
+            <footer class="footer" id="about">
+                <span>© 2026 Cineverse · A movie discovery project</span>
+                <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+            </footer>
+        </main>
+
+        <aside class="right-rail">
+            <div class="rail-heading">
+                <span class="eyebrow">GET STARTED</span>
+                <h2>Pick a starting point</h2>
+                <p>Choose a movie and we'll find titles with a similar feel.</p>
+            </div>
+
+            <div class="quick-picks">
+                <button class="quick-pick" type="button" data-title="The Shawshank Redemption" data-year="1994">
+                    <span class="quick-poster poster-frame"><img class="poster-image" data-poster-title="The Shawshank Redemption" data-poster-year="1994" alt="" loading="lazy"></span>
+                    <span class="quick-copy"><strong>The Shawshank Redemption</strong><small>1994 · Drama</small></span>
+                    <span class="quick-arrow">›</span>
+                </button>
+                <button class="quick-pick" type="button" data-title="The Dark Knight" data-year="2008">
+                    <span class="quick-poster poster-frame"><img class="poster-image" data-poster-title="The Dark Knight" data-poster-year="2008" alt="" loading="lazy"></span>
+                    <span class="quick-copy"><strong>The Dark Knight</strong><small>2008 · Action</small></span>
+                    <span class="quick-arrow">›</span>
+                </button>
+                <button class="quick-pick" type="button" data-title="Parasite" data-year="2019">
+                    <span class="quick-poster poster-frame"><img class="poster-image" data-poster-title="Parasite" data-poster-year="2019" alt="" loading="lazy"></span>
+                    <span class="quick-copy"><strong>Parasite</strong><small>2019 · Thriller</small></span>
+                    <span class="quick-arrow">›</span>
+                </button>
+                <button class="quick-pick" type="button" data-title="The Grand Budapest Hotel" data-year="2014">
+                    <span class="quick-poster poster-frame"><img class="poster-image" data-poster-title="The Grand Budapest Hotel" data-poster-year="2014" alt="" loading="lazy"></span>
+                    <span class="quick-copy"><strong>The Grand Budapest Hotel</strong><small>2014 · Comedy</small></span>
+                    <span class="quick-arrow">›</span>
+                </button>
+            </div>
+
+            <div class="rail-tip">
+                <span class="tip-icon">✦</span>
+                <div>
+                    <strong>How it works</strong>
+                    <p>Recommendations are matched by story, cast, director and genre.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="login-overlay" id="loginDialog" hidden>
+        <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-describedby="loginDescription">
+            <button class="login-close" id="closeLogin" type="button" aria-label="Close sign-in dialog">×</button>
+            <span class="login-mark" aria-hidden="true">C</span>
+            <p class="eyebrow login-eyebrow">WELCOME TO CINEVERSE</p>
+            <h2 id="loginTitle">Your movie space.</h2>
+            <p class="login-description" id="loginDescription">Sign in to keep your favorites and movie discoveries together.</p>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+                <div class="password-label">
+                    <label for="loginPassword">Password</label>
+                </div>
+                <div class="password-field">
+                    <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+
+                <button class="primary-button login-submit" type="submit">Continue <span aria-hidden="true">→</span></button>
+                <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="login-divider"><span>OR</span></div>
+            <button class="guest-button" id="continueAsGuest" type="button">Continue browsing as guest</button>
+            <p class="login-disclaimer">Sign-in is a visual preview only. Authentication is not connected.</p>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
